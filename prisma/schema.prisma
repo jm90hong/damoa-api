@@ -1,0 +1,57 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model post {
+  post_idx     Int       @id @default(autoincrement())
+  post_code    String?   @db.VarChar(15)
+  user_idx     Int?
+  main_img_url String?   @db.VarChar(1000)
+  title        String?   @db.VarChar(500)
+  content      String?   @db.Text
+  created_date DateTime? @db.DateTime(0)
+  total_score  Decimal?  @default(0.00) @db.Decimal(20, 2)
+  review_count Int?      @default(0)
+  type         String?   @db.VarChar(20)
+}
+
+model post_image {
+  pi_idx       Int       @id @default(autoincrement())
+  post_idx     Int?
+  img_url      String?   @db.VarChar(1000)
+  created_date DateTime? @db.DateTime(0)
+}
+
+model post_review {
+  post_review_idx Int       @id @default(autoincrement())
+  user_idx        Int?
+  post_idx        Int?
+  score           Int?
+  content         String?   @db.VarChar(500)
+  created_date    DateTime? @db.DateTime(0)
+}
+
+model user {
+  user_idx     Int      @id @default(autoincrement())
+  user_code    String   @db.VarChar(20)
+  id           String   @db.VarChar(200)
+  pw           String   @db.VarChar(200)
+  nick         String   @db.VarChar(100)
+  addr1        String   @db.VarChar(200)
+  addr2        String   @db.VarChar(200)
+  del_ny       String   @default("n") @db.VarChar(1)
+  created_date DateTime @db.DateTime(0)
+}
+
+model admin_user {
+  au_idx       Int       @id @default(autoincrement())
+  id           String?   @db.VarChar(50)
+  pw           String?   @db.VarChar(50)
+  created_date DateTime? @db.DateTime(0)
+}
